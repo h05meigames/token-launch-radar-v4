@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — which pre-token protocol is pulling money in now, and when its launch window opens</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Launch Radar</h1>
+    <p class="sub">Pre-token protocols, ranked by what a launch would be worth — priced on capital efficiency, inflow momentum and launch timing</p>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="panel" id="how">
+  <h2>How the board is priced</h2>
+  <p>Implied value = TVL × <strong>efficiency</strong> × <strong>momentum</strong> × <strong>timing</strong>.
+  Efficiency is TVL per chain against the same category’s median — capital concentrated on a few chains counts
+  more than capital spread thin. Momentum is the 7-day TVL change compounded to a 30-day run-rate, and the
+  resulting inflow in dollars against the category’s median positive inflow — money moving in now matters more
+  than money that sat there. Timing is how long the protocol has run with no token on record, peaking near two
+  tokenless years; the same tenure plus the inflow’s direction gives the <strong>estimated launch window</strong>.
+  <strong>Momentum score</strong> (0–100) blends the monthlyised inflow rate (50), the efficiency ratio (30) and
+  timing (20). The board is the entry’s own claim, never make.fun’s; “records no token” means the snapshot carries none.</p>
+</section>
+
+<section class="panel controls">
+  <label>Search <input id="q" type="search" placeholder="protocol name or slug" autocomplete="off"></label>
+  <label>Category <select id="cat"><option value="">All categories</option></select></label>
+  <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+  <label>Window <select id="win">
+    <option value="">All windows</option>
+    <option>Next 3 months</option><option>3–6 months</option>
+    <option>6–12 months</option><option>12+ months</option>
+  </select></label>
+  <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+  <label>Sort <select id="sort">
+    <option value="implied">Implied value ↓</option>
+    <option value="momentum">Momentum score ↓</option>
+    <option value="efficiency">Efficiency ↓</option>
+    <option value="inflow">30-day inflow ↓</option>
+    <option value="tvl">TVL ↓</option>
+    <option value="growth">7-day change ↓</option>
+  </select></label>
+  <span class="count" id="count"></span>
+</section>
+
+<section class="panel">
+  <h2>Momentum map — implied value against momentum score</h2>
+  <p class="hint">Top right is where a big launch meets money moving in now. Colour is the estimated launch window: green next 3 months, teal 3–6, amber 6–12, grey 12+ months. Ringed dots are the 40-protocol watchlist. Click a dot for the detail view.</p>
+  <div id="scatter"></div>
+  <div class="legend" id="legend"></div>
+</section>
+
+<section class="panel">
+  <h2>The board</h2>
+  <table id="board">
+    <thead><tr>
+      <th data-sort="rank">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+      <th data-sort="tvl">TVL</th><th data-sort="growth">7d</th><th data-sort="inflow">30d inflow</th>
+      <th data-sort="efficiency">Eff.</th><th>Window</th><th data-sort="momentum">Momentum</th>
+      <th data-sort="implied">Implied value</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="pager">
+    <button id="prev" type="button">← Previous</button>
+    <span id="pageinfo"></span>
+    <button id="next" type="button">Next →</button>
+  </div>
+</section>
+
+<aside id="detail" class="detail" hidden>
+  <button id="close" type="button" aria-label="Close detail">×</button>
+  <div id="detail-body"></div>
+</aside>
+
+<footer class="foot">
+  <p>Snapshot: every protocol DefiLlama tracks at or above $5,000,000 TVL, fetched once and sealed.
+  The watchlist is the 40 protocols at or above the $50,000,000 floor that record no token and are not a
+  wrapped, staked or bridged product of one that trades. A board row’s farm plan is a concrete set of steps
+  with costs and times, paced by the protocol’s estimated launch window; it is not investment advice, and it
+  never predicts whether or when a token is issued.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
